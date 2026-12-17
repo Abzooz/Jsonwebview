@@ -57,6 +57,13 @@ public class AndroidBridge {
         return true;
     }
 
+    // Compatibility marker: the HTML checks AndroidApp.call() before using the native bridge.
+    // Actual native operations continue to use the methods below.
+    @JavascriptInterface
+    public void call() {
+        // Intentionally empty.
+    }
+
     @JavascriptInterface
     public void pickFolder(int cbId) {
         pendingId = cbId;
