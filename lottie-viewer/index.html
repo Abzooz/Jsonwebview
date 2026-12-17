@@ -640,20 +640,8 @@ function nativeCall(method, args){
   return new Promise(function(resolve, reject){
     var id = nativeCbSeq++;
     nativeCbs[id] = { resolve:resolve, reject:reject };
-    try {
-      if (method === "pickFolder") window.AndroidApp.pickFolder(id);
-      else if (method === "listTree") window.AndroidApp.listTree(args.uri, id);
-      else if (method === "readText") window.AndroidApp.readText(args.uri, id);
-      else if (method === "writeText") window.AndroidApp.writeText(args.uri, args.content, id);
-      else if (method === "deleteFiles") window.AndroidApp.deleteFiles(JSON.stringify(args.uris), id);
-      else if (method === "copyToFolder") window.AndroidApp.copyToFolder(JSON.stringify(args.uris), id);
-      else if (method === "shareFiles") window.AndroidApp.shareFiles(JSON.stringify(args.uris), id);
-      else if (method === "shareTextFile") window.AndroidApp.shareTextFile(args.name, args.content, id);
-      else if (method === "pickSaveFolder") window.AndroidApp.pickSaveFolder(id);
-      else if (method === "writeToFolder") window.AndroidApp.writeToFolder(args.folderUri, args.name, args.content, id);
-      else if (method === "writeToFolderPicker") window.AndroidApp.writeToFolderPicker(args.name, args.content, id);
-      else reject(new Error("unknown native method: " + method));
-    } catch(e){ delete nativeCbs[id]; reject(e); }
+    try { window.AndroidApp.call(method, id, JSON.stringify(args || {})); }
+    catch(e){ delete nativeCbs[id]; reject(e); }
   });
 }
 function lsGetNativeArr(k){ try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch(e){ return []; } }
