@@ -50,7 +50,7 @@ public final class AndroidBridge {
 
         io.execute(new Runnable(){ public void run(){ try{
             if("listTree".equals(method)){
-                deliver(callbackId,true,JSONObject.quote(listTree(Uri.parse(args.getString("uri"))).toString()));
+                deliver(callbackId,true,listTree(Uri.parse(args.getString("uri"))).toString());
             }else if("readText".equals(method)){
                 deliver(callbackId,true,JSONObject.quote(readText(Uri.parse(args.getString("uri")))));
             }else if("writeText".equals(method)){
@@ -62,11 +62,11 @@ public final class AndroidBridge {
                     if(DocumentsContract.deleteDocument(activity.getContentResolver(),Uri.parse(arr.getString(i)))) count++;
                 }catch(Exception ignored){}
                 JSONObject o=new JSONObject(); o.put("count",count);
-                deliver(callbackId,true,JSONObject.quote(o.toString()));
+                deliver(callbackId,true,o.toString());
             }else if("writeToFolder".equals(method)){
                 String n=writeNewFile(Uri.parse(args.getString("folderUri")),args.optString("name","edited.json"),args.optString("content",""));
                 JSONObject o=new JSONObject(); o.put("name",n);
-                deliver(callbackId,true,JSONObject.quote(o.toString()));
+                deliver(callbackId,true,o.toString());
             }else if("shareFiles".equals(method)){
                 JSONArray arr=args.optJSONArray("uris"); List<Uri> list=new ArrayList<>();
                 if(arr!=null) for(int i=0;i<arr.length();i++) list.add(Uri.parse(arr.getString(i)));
@@ -99,16 +99,16 @@ public final class AndroidBridge {
             activity.getContentResolver().takePersistableUriPermission(tree,flags);
         }catch(Exception ignored){}
         io.execute(new Runnable(){ public void run(){ try{
-            if("pickFolder".equals(action)) deliver(id,true,JSONObject.quote(listTree(tree).toString()));
+            if("pickFolder".equals(action)) deliver(id,true,listTree(tree).toString());
             else if("pickSaveFolder".equals(action)){
                 JSONObject o=new JSONObject(); o.put("uri",tree.toString()); o.put("name",treeName(tree));
-                deliver(id,true,JSONObject.quote(o.toString()));
+                deliver(id,true,o.toString());
             }else if("copyToFolder".equals(action)){
                 JSONObject o=new JSONObject(); o.put("count",copyToTree(uris,tree));
-                deliver(id,true,JSONObject.quote(o.toString()));
+                deliver(id,true,o.toString());
             }else if("writeToFolderPicker".equals(action)){
                 JSONObject o=new JSONObject(); o.put("name",writeNewFile(tree,name,content));
-                deliver(id,true,JSONObject.quote(o.toString()));
+                deliver(id,true,o.toString());
             }
         }catch(Exception e){ deliver(id,false,JSONObject.quote(e.getMessage()==null?"Folder operation failed":e.getMessage())); } }});
     }
