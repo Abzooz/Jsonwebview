@@ -14,8 +14,8 @@ echo "== Compile Java =="
 javac --release 8 -encoding UTF-8 -cp "$PLATFORM_JAR" -d build/classes src/com/lottie/gallery/*.java
 echo "== DEX =="
 "$BT/d8" --lib "$PLATFORM_JAR" --min-api 26 --output build/dex build/classes/com/lottie/gallery/*.class
-echo "== Package =="
-"$BT/aapt2" link -o build/app-unsigned.apk -I "$PLATFORM_JAR" --manifest AndroidManifest.xml --asset-dir assets --min-sdk-version 26 --target-sdk-version 34
+echo "== Package manifest and HTML assets =="
+"$BT/aapt2" link -o build/app-unsigned.apk -I "$PLATFORM_JAR" --manifest AndroidManifest.xml -A assets --min-sdk-version 26 --target-sdk-version 34
 python3 - <<'PY'
 import zipfile
 with zipfile.ZipFile("build/app-unsigned.apk","a",compression=zipfile.ZIP_DEFLATED) as z:
